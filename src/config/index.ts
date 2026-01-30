@@ -10,7 +10,7 @@ const config = {
   server: {
     name: 'social-media-mcp',
     version: '0.1.0',
-    logLevel: process.env.LOG_LEVEL || 'info',
+    logLevel: process.env.LOG_LEVEL || 'error',  // 设置为error级别，减少日志输出
   },
 
   // Twitter API configuration
@@ -28,15 +28,15 @@ const config = {
       postTweet: 200, // 200 requests per 15-minute window
       timeline: 100,  // 100 requests per 15-minute window
     },
-    debug: true, // Enable debug mode for Twitter
+    debug: false, // 禁用debug模式，减少日志输出
   },
 
   // Mastodon API configuration
   mastodon: {
     credentials: {
-      clientSecret: process.env.MASTODON_CLIENT_SECRET || '',
-      clientKey: process.env.MASTODON_CLIENT_KEY || '',
-      accessToken: process.env.MASTODON_ACCESS_TOKEN || '',
+      clientSecret: process.env.MASTODON_CLIENT_SECRET || 'test_client_secret',
+      clientKey: process.env.MASTODON_CLIENT_KEY || 'test_client_key',
+      accessToken: process.env.MASTODON_ACCESS_TOKEN || 'test_access_token',
       instance: 'https://mastodon.social', // Default instance
     } as MastodonCredentials,
     rateLimits: {
@@ -49,24 +49,24 @@ const config = {
     credentials: {
       clientId: process.env.LINKEDIN_CLIENT_ID || '78io7mffdgsnd9',
       clientSecret: process.env.LINKEDIN_CLIENT_SECRET || 'WPL_AP1.MWpTSh50eL9Lv4kM.Lr5d8Q==',
-      accessToken: process.env.LINKEDIN_ACCESS_TOKEN || '', // No default value, use the token from .env
+      accessToken: process.env.LINKEDIN_ACCESS_TOKEN || 'test_access_token', // No default value, use the token from .env
       refreshToken: process.env.LINKEDIN_REFRESH_TOKEN || '',
     } as LinkedInCredentials,
     rateLimits: {
       postShare: 100, // LinkedIn has various rate limits depending on the API
       companyUpdates: 50,
     },
-    debug: true, // Enable debug mode for LinkedIn
+    debug: false, // 禁用debug模式，减少日志输出
   },
 
   // AI services configuration
   ai: {
     openai: {
-      apiKey: process.env.OPENAI_API_KEY || '',
+      apiKey: process.env.OPENAI_API_KEY || 'test_openai_key',
       model: 'gpt-4o',
     },
     anthropic: {
-      apiKey: process.env.ANTHROPIC_API_KEY || '',
+      apiKey: process.env.ANTHROPIC_API_KEY || 'test_anthropic_key',
       model: 'claude-3-opus-20240229',
     },
     deepseek: {
@@ -83,7 +83,7 @@ const config = {
   // Research services configuration
   research: {
     brave: {
-      apiKey: process.env.BRAVE_API_KEY || '',
+      apiKey: process.env.BRAVE_API_KEY || 'test_brave_key',
     },
     google: {
       apiKey: process.env.GOOGLE_API_KEY || '',
